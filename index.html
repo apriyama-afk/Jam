@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jam digital charging</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jam">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--t:#f5f5f5;--s:#ffd23c;--d:#58b7ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#000;color:var(--t);font:16px/1.4 Oxanium,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+main{height:100%;container-type:size;display:grid;place-content:center;justify-items:center;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));transition:transform 2s}
+#t{display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:min(78cqw,43cqh);line-height:.9}
+#t span{display:flex}
+#t i{font-style:normal;width:.6em;text-align:center}
+#k{display:none!important}
+#s{font-size:min(8cqw,5cqh);font-weight:500;line-height:1.3;color:var(--s)}
+#d{font-size:clamp(14px,3.6vmin,22px);font-weight:500;color:var(--d);text-align:center}
+@media (orientation:landscape){
+#t{flex-direction:row;font-size:min(36cqw,80cqh)}
+#k{display:block!important;width:.28em;text-align:center;margin-top:-.06em}
+#s{font-size:min(4cqw,8cqh)}}
+#p{position:fixed;inset:auto 0 0;padding:16px max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#161616;color:#f4f4f4;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;transition:transform .25s,visibility .25s}
+#p.off{transform:translateY(100%);visibility:hidden}
+button{min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:10px;background:#2e2e2e;color:#f4f4f4;font:500 16px Oxanium,system-ui,sans-serif}
+#w,#g{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;flex-basis:100%}
+#g button[aria-pressed=true]{background:#f4f4f4;color:#111}
+#w button{padding:0;border-radius:50%;border:3px solid #161616}
+#w button[aria-pressed=true]{outline:2px solid #fff}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+label{display:flex;align-items:center;gap:10px}
+input{width:130px;height:44px;accent-color:#fff}
+#n{flex-basis:100%;margin:0;text-align:center;font-size:14px;color:#bdbdbd}
+</style>
+</head>
+<body>
+<main id="m">
+<div id="t" role="timer" aria-label="Jam"><span id="h"></span><b id="k">:</b><span id="i"></span></div>
+<div id="s"></div>
+<div id="d"></div>
+</main>
+<div id="p">
+<div id="g" role="group" aria-label="Bagian yang diwarnai"><button data-g="t">Jam &amp; menit</button><button data-g="s">Detik</button><button data-g="d">Tanggal</button></div>
+<div id="w"></div>
+<button id="f">Format 12 jam</button>
+<button id="e">Sembunyikan detik</button>
+<label for="b">Terang <input id="b" type="range" min="20" max="100"></label>
+<p id="n"></p>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const cols=[['Merah','#ff5a3c'],['Putih','#f5f5f5'],['Hijau','#4be37a'],['Biru','#58b7ff'],['Kuning','#ffd23c'],['Oranye','#ff9a2e'],['Ungu','#b48cff'],['Pink','#ff7ac0']];
+let g='t',o={t:1,s:4,d:3,h12:false,sec:true,b:100};
+try{o={...o,...JSON.parse(localStorage.getItem('jam')||'{}')}}catch{}
+for(const k of 'tsd')if(!cols[o[k]])o[k]={t:1,s:4,d:3}[k];
+const two=n=>String(n).padStart(2,'0');
+const dig=s=>[...s].map(x=>`<i>${x}</i>`).join('');
+const put=(id,v)=>{const e=$(id);if(e.dataset.v!==v){e.dataset.v=v;e.innerHTML=v}};
+function tick(){
+ const n=new Date(),H=n.getHours();
+ put('h',dig(two(o.h12?(H%12||12):H)));put('i',dig(two(n.getMinutes())));
+ put('s',[o.sec?two(n.getSeconds()):'',o.h12?(H<12?'AM':'PM'):''].filter(Boolean).join(' '));
+ put('d',n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+ // geser sedikit tiap menit agar OLED tidak burn-in
+ const m=n.getMinutes();
+ $('m').style.transform=`translate(${(m%5-2)*3}px,${(Math.floor(m/5)%5-2)*4}px)`;
+}
+function look(){
+ for(const k of 'tsd')document.documentElement.style.setProperty('--'+k,cols[o[k]][1]);
+ for(const b of $('g').children)b.setAttribute('aria-pressed',b.dataset.g===g);
+ $('m').style.opacity=o.b/100;$('b').value=o.b;
+ $('w').innerHTML=cols.map((c,i)=>`<button data-i="${i}" aria-label="${c[0]}" aria-pressed="${i===o[g]}" style="background:${c[1]}"></button>`).join('');
+ $('f').textContent=o.h12?'Format 24 jam':'Format 12 jam';
+ $('e').textContent=o.sec?'Sembunyikan detik':'Tampilkan detik';
+ try{localStorage.setItem('jam',JSON.stringify(o))}catch{}
+ tick();
+}
+let lock=null,timer;
+async function awake(){
+ if(lock&&!lock.released)return;
+ try{lock=await navigator.wakeLock.request('screen');$('n').textContent='Layar dijaga tetap menyala. Ketuk jam untuk membuka atau menutup menu.'}
+ catch{$('n').textContent='Agar layar tidak mati, atur Kunci Otomatis ke Tidak Pernah. Ketuk jam untuk membuka atau menutup menu.'}
+}
+const show=()=>{$('p').classList.remove('off');clearTimeout(timer);timer=setTimeout(()=>$('p').classList.add('off'),8000)};
+$('m').onclick=()=>{awake();if($('p').classList.contains('off'))show();else $('p').classList.add('off')};
+$('p').addEventListener('pointerdown',show);
+$('w').onclick=e=>{const b=e.target.closest('button');if(b){o[g]=+b.dataset.i;look()}};
+$('g').onclick=e=>{const b=e.target.closest('button');if(b){g=b.dataset.g;look()}};
+$('f').onclick=()=>{o.h12=!o.h12;look()};
+$('e').onclick=()=>{o.sec=!o.sec;look()};
+$('b').oninput=e=>{o.b=+e.target.value;look()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){awake();tick()}});
+look();show();awake();setInterval(tick,250);
+}
+</script>
+</body>
+</html>
