@@ -11,75 +11,129 @@
 <meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700&display=swap">
 <style>
-:root{color-scheme:dark;--t:#f5f5f5;--s:#ffd23c;--d:#58b7ff}
+:root{color-scheme:dark;--t:#f5f5f5;--s:#ffd23c;--d:#58b7ff;--g:#ff9a2e;--z:1}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#000;color:var(--t);font:16px/1.4 Oxanium,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-main{height:100%;container-type:size;display:grid;place-content:center;justify-items:center;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));transition:transform 2s}
-#t{display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:min(78cqw,43cqh);line-height:.9}
+/* roda gigi: kira-kira seperempat layar, di belakang angka */
+#gr{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:12px;width:calc(var(--z)*min(50vw,70vh));transition:transform 2s;pointer-events:none}
+#gr[hidden]{display:none}
+#gr svg{display:block;width:100%;height:auto;overflow:visible}
+#ga,#gb{transition:transform .38s cubic-bezier(.3,1.25,.5,1)}
+#ga{fill:var(--g)}
+#gb{fill:color-mix(in srgb,var(--g) 60%,#fff)}
+.ln{fill:none;stroke:#000;stroke-opacity:.4;stroke-width:3}
+main{position:relative;height:100%;container-type:size;display:grid;place-content:center;justify-items:center;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));transition:transform 2s}
+.gir main{align-content:start;padding-top:calc(14px + env(safe-area-inset-top))}
+.gir main{text-shadow:0 1px 8px #000}
+#t{display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:min(78cqw,37cqh);line-height:.9}
 #t span{display:flex}
 #t i{font-style:normal;width:.6em;text-align:center}
-#k{display:none!important}
+#k{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.1em;height:.34em}
+#k u{width:.11em;height:.11em;border-radius:50%;background:currentColor}
+#k.off{opacity:0}
 #s{font-size:min(8cqw,5cqh);font-weight:500;line-height:1.3;color:var(--s)}
 #d{font-size:clamp(14px,3.6vmin,22px);font-weight:500;color:var(--d);text-align:center}
 @media (orientation:landscape){
 #t{flex-direction:row;font-size:min(36cqw,80cqh)}
-#k{display:block!important;width:.28em;text-align:center;margin-top:-.06em}
+#k{gap:.17em;width:.28em;height:.9em}
 #s{font-size:min(4cqw,8cqh)}}
-#p{position:fixed;inset:auto 0 0;padding:16px max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#161616;color:#f4f4f4;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;transition:transform .25s,visibility .25s}
+#p{position:fixed;inset:auto 0 0;max-height:100%;overflow-y:auto;padding:16px max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#161616;color:#f4f4f4;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;transition:transform .25s,visibility .25s}
 #p.off{transform:translateY(100%);visibility:hidden}
 button{min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:10px;background:#2e2e2e;color:#f4f4f4;font:500 16px Oxanium,system-ui,sans-serif}
-#w,#g{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;flex-basis:100%}
+#w,#g{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;flex-basis:100%}
+#g button{padding:0 11px}
 #g button[aria-pressed=true]{background:#f4f4f4;color:#111}
-#w button{padding:0;border-radius:50%;border:3px solid #161616}
+#w button{padding:0;min-width:0;min-height:0;width:min(44px,9.8vw);height:min(44px,9.8vw);border-radius:50%;border:3px solid #161616}
 #w button[aria-pressed=true]{outline:2px solid #fff}
 button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
 label{display:flex;align-items:center;gap:10px}
 input{width:130px;height:44px;accent-color:#fff}
+#p .f{display:none}.gir #p .f{display:flex}
 #n{flex-basis:100%;margin:0;text-align:center;font-size:14px;color:#bdbdbd}
 </style>
 </head>
-<body>
+<body class="gir">
+<div id="gr" aria-hidden="true"><svg viewBox="-112 -126 334 238"><g id="A"><g id="ga"></g></g><g id="B"><g id="gb"></g></g></svg></div>
 <main id="m">
-<div id="t" role="timer" aria-label="Jam"><span id="h"></span><b id="k">:</b><span id="i"></span></div>
+<div id="t" role="timer" aria-label="Jam"><span id="h"></span><b id="k" aria-hidden="true"><u></u><u></u></b><span id="i"></span></div>
 <div id="s"></div>
 <div id="d"></div>
 </main>
 <div id="p">
-<div id="g" role="group" aria-label="Bagian yang diwarnai"><button data-g="t">Jam &amp; menit</button><button data-g="s">Detik</button><button data-g="d">Tanggal</button></div>
+<div id="g" role="group" aria-label="Bagian yang diwarnai"><button data-g="t">Jam</button><button data-g="s">Detik</button><button data-g="d">Tanggal</button><button data-g="g">Roda gigi</button></div>
 <div id="w"></div>
 <button id="f">Format 12 jam</button>
 <button id="e">Sembunyikan detik</button>
+<button id="r">Sembunyikan roda gigi</button>
 <label for="b">Terang <input id="b" type="range" min="20" max="100"></label>
+<label for="q" class="f">Transparan roda gigi <input id="q" type="range" min="10" max="90"></label>
+<label for="y" class="f">Ukuran roda gigi <input id="y" type="range" min="50" max="160"></label>
 <p id="n"></p>
 </div>
 <script>
 {
 const $=i=>document.getElementById(i);
 const cols=[['Merah','#ff5a3c'],['Putih','#f5f5f5'],['Hijau','#4be37a'],['Biru','#58b7ff'],['Kuning','#ffd23c'],['Oranye','#ff9a2e'],['Ungu','#b48cff'],['Pink','#ff7ac0']];
-let g='t',o={t:1,s:4,d:3,h12:false,sec:true,b:100};
+const def={t:1,s:4,d:3,g:5};
+let part='t',o={...def,h12:false,sec:true,b:100,gir:true,ga:60,gs:100};
 try{o={...o,...JSON.parse(localStorage.getItem('jam')||'{}')}}catch{}
-for(const k of 'tsd')if(!cols[o[k]])o[k]={t:1,s:4,d:3}[k];
+for(const k in def)if(!cols[o[k]])o[k]=def[k];
+try{indexedDB.deleteDatabase('jam')}catch{} // bersihkan foto dari versi lama
+
+// roda gigi dengan profil gigi involute, supaya kedua gigi benar-benar bertaut
+const M=10,PA=25*Math.PI/180,NA=20,NB=12,TH=-20;
+function gear(n,holes){
+ const rp=M*n/2,rb=rp*Math.cos(PA),ro=rp+M*.9,rr=rp-M*1.15,inv=x=>Math.tan(x)-x;
+ const half=r=>Math.PI/(2*n)*.96+inv(PA)-inv(Math.acos(Math.min(1,rb/Math.max(r,rb))));
+ const pt=(r,a)=>`${(r*Math.cos(a)).toFixed(2)} ${(r*Math.sin(a)).toFixed(2)}`;
+ const rs=[rr];for(let j=0;j<=6;j++)rs.push(Math.max(rb,rr)+(ro-Math.max(rb,rr))*j/6);
+ const L=[];
+ for(let i=0;i<n;i++){const c=i*2*Math.PI/n;
+  for(const r of rs)L.push(pt(r,c-half(r)));
+  for(const r of [...rs].reverse())L.push(pt(r,c+half(r)));}
+ const ring=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+ let d='M'+L.join('L')+'Z'+ring(0,0,rp*.13);
+ for(let i=0;i<holes;i++){const a=(i+.5)*2*Math.PI/holes;d+=ring(rp*.47*Math.cos(a),rp*.47*Math.sin(a),rp*.17)}
+ return `<path fill-rule="evenodd" d="${d}"/><circle class="ln" r="${rr-7}"/><circle class="ln" r="${rp*.24}"/>`;
+}
+$('ga').innerHTML=gear(NA,5);$('gb').innerHTML=gear(NB,4);
+const D=M*(NA+NB)/2,rad=TH*Math.PI/180;
+$('A').setAttribute('transform',`rotate(${TH})`);
+$('B').setAttribute('transform',`translate(${D*Math.cos(rad)} ${D*Math.sin(rad)}) rotate(${TH+180+180/NB})`);
+const start=Math.floor(Date.now()/1000);
+
 const two=n=>String(n).padStart(2,'0');
 const dig=s=>[...s].map(x=>`<i>${x}</i>`).join('');
 const put=(id,v)=>{const e=$(id);if(e.dataset.v!==v){e.dataset.v=v;e.innerHTML=v}};
 function tick(){
  const n=new Date(),H=n.getHours();
+ // titik dua: menyala tepat saat detik berganti, padam setengah detik kemudian
+ $('k').classList.toggle('off',n.getMilliseconds()>=500);
+ // tiap detik kedua roda maju tepat satu gigi, berlawanan arah
+ const c=Math.floor(n/1000)-start;
+ $('ga').style.transform=`rotate(${c*360/NA}deg)`;
+ $('gb').style.transform=`rotate(${-c*360/NB}deg)`;
  put('h',dig(two(o.h12?(H%12||12):H)));put('i',dig(two(n.getMinutes())));
  put('s',[o.sec?two(n.getSeconds()):'',o.h12?(H<12?'AM':'PM'):''].filter(Boolean).join(' '));
  put('d',n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
  // geser sedikit tiap menit agar OLED tidak burn-in
  const m=n.getMinutes();
- $('m').style.transform=`translate(${(m%5-2)*3}px,${(Math.floor(m/5)%5-2)*4}px)`;
+ $('gr').style.transform=$('m').style.transform=`translate(${(m%5-2)*3}px,${(Math.floor(m/5)%5-2)*4}px)`;
 }
 function look(){
- for(const k of 'tsd')document.documentElement.style.setProperty('--'+k,cols[o[k]][1]);
- for(const b of $('g').children)b.setAttribute('aria-pressed',b.dataset.g===g);
- $('m').style.opacity=o.b/100;$('b').value=o.b;
- $('w').innerHTML=cols.map((c,i)=>`<button data-i="${i}" aria-label="${c[0]}" aria-pressed="${i===o[g]}" style="background:${c[1]}"></button>`).join('');
+ const R=document.documentElement.style;
+ for(const k in def)R.setProperty('--'+k,cols[o[k]][1]);
+ R.setProperty('--z',o.gs/100);
+ for(const b of $('g').children)b.setAttribute('aria-pressed',b.dataset.g===part);
+ document.body.classList.toggle('gir',o.gir);$('gr').hidden=!o.gir;
+ $('gr').style.opacity=(1-o.ga/100)*o.b/100;$('m').style.opacity=o.b/100;
+ $('b').value=o.b;$('q').value=o.ga;$('y').value=o.gs;
+ $('w').innerHTML=cols.map((c,i)=>`<button data-i="${i}" aria-label="${c[0]}" aria-pressed="${i===o[part]}" style="background:${c[1]}"></button>`).join('');
  $('f').textContent=o.h12?'Format 24 jam':'Format 12 jam';
  $('e').textContent=o.sec?'Sembunyikan detik':'Tampilkan detik';
+ $('r').textContent=o.gir?'Sembunyikan roda gigi':'Tampilkan roda gigi';
  try{localStorage.setItem('jam',JSON.stringify(o))}catch{}
  tick();
 }
@@ -92,13 +146,15 @@ async function awake(){
 const show=()=>{$('p').classList.remove('off');clearTimeout(timer);timer=setTimeout(()=>$('p').classList.add('off'),8000)};
 $('m').onclick=()=>{awake();if($('p').classList.contains('off'))show();else $('p').classList.add('off')};
 $('p').addEventListener('pointerdown',show);
-$('w').onclick=e=>{const b=e.target.closest('button');if(b){o[g]=+b.dataset.i;look()}};
-$('g').onclick=e=>{const b=e.target.closest('button');if(b){g=b.dataset.g;look()}};
+$('w').onclick=e=>{const b=e.target.closest('button');if(b){o[part]=+b.dataset.i;look()}};
+$('g').onclick=e=>{const b=e.target.closest('button');if(b){part=b.dataset.g;look()}};
 $('f').onclick=()=>{o.h12=!o.h12;look()};
 $('e').onclick=()=>{o.sec=!o.sec;look()};
-$('b').oninput=e=>{o.b=+e.target.value;look()};
+$('r').onclick=()=>{o.gir=!o.gir;look()};
+for(const [i,k] of [['b','b'],['q','ga'],['y','gs']])$(i).oninput=e=>{o[k]=+e.target.value;look();show()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){awake();tick()}});
-look();show();awake();setInterval(tick,250);
+look();show();awake();
+(function beat(){tick();setTimeout(beat,500-Date.now()%500+5)})();
 }
 </script>
 </body>
